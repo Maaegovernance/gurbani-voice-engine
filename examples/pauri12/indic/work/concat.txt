@@ -1,0 +1,8 @@
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/intro.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg01.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg02.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg03.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg04.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg05.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/seg06.wav'
+file '/home/hatch/workspace/goals/gurbani-pattern-engine-channel/files/gurbani-voice-engine/examples/pauri12/indic/work/outro.wav'

@@ -1,0 +1,12 @@
+# credentials — never commit a filled config
+config.toml
+
+# build outputs
+build/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# local model downloads / venvs
+models/
+.venv/

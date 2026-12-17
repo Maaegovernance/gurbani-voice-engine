@@ -1,0 +1,146 @@
+{
+ "_status": "APPROVED — Mister Dobby's ear verdicts, listening session of 17 December 2026. These rules are engine truth for Pauri 12 (Japji Sahib, Ang 3). Any pronunciation rule NOT in this file remains draft or built-in and must not be presented as approved.",
+ "_provenance": "examples/listening-clips-2026-12-17/verdicts.md — items 1-5, judged by Mister Dobby's ear, 17 December 2026.",
+ "_scope": "TTS INPUT ONLY. The mappings in this file rewrite the text handed to a speech backend. The displayed corpus text (drishya) is NEVER altered: data/pauri12.json, captions and every display surface keep the corpus form letter-for-letter.",
+ "approved_date": "2026-12-17",
+ "approved_by": "Mister Dobby (ear verdicts)",
+ "word_mappings": {
+  "ਬਹਿ": {
+   "tts_input": "ਬੈਹ",
+   "phonetic": "beh",
+   "ipa": "bɛh",
+   "sound": "beh — ONE syllable, short eh. Spelled B-E-H-E by Mister Dobby himself. The two-syllable ba-hi reading is wrong.",
+   "verdict": "Item 1"
+  },
+  "ਗਤਿ": {
+   "tts_input": "ਗਤ",
+   "phonetic": "gat",
+   "ipa": "ɡʌt",
+   "sound": "gat — the final grammatical sihari is silent.",
+   "verdict": "Item 3"
+  },
+  "ਕਾਗਦਿ": {
+   "tts_input": "ਕਾਗਦ",
+   "phonetic": "kāgad",
+   "ipa": "kɑːɡʌd̪",
+   "sound": "kaagad — final sihari silent.",
+   "verdict": "Item 3"
+  },
+  "ਕਰਨਿ": {
+   "tts_input": "ਕਰਨ",
+   "phonetic": "karan",
+   "ipa": "kʌɾʌn",
+   "sound": "karan — final sihari silent.",
+   "verdict": "Item 3"
+  },
+  "ਲਿਖਣਹਾਰੁ": {
+   "tts_input": "ਲਿਖਣਹਾਰ",
+   "phonetic": "likhaṇahār",
+   "ipa": "lɪkʰʌɳhɑːɾ",
+   "sound": "Likhanhar, not Likhanharu — final aunkar silent (his words).",
+   "verdict": "Item 3"
+  },
+  "ਵੀਚਾਰੁ": {
+   "tts_input": "ਵੀਚਾਰ",
+   "phonetic": "vīcār",
+   "ipa": "ʋiːtʃɑːɾ",
+   "sound": "Vichar, not Vicharu — final aunkar silent (his words); the long ī of ਵੀ is kept.",
+   "verdict": "Item 3"
+  },
+  "ਨਾਮੁ": {
+   "tts_input": "ਨਾਮ",
+   "phonetic": "nām",
+   "ipa": "nɑːm",
+   "sound": "Naam, not Namu — final aunkar silent (his words).",
+   "verdict": "Item 3"
+  },
+  "ਨਿਰੰਜਨੁ": {
+   "tts_input": "ਨਿਰੰਜਨ",
+   "phonetic": "nirañjan",
+   "ipa": "nɪɾʌɲdʒʌn",
+   "sound": "Niranjan, not Niranjanu — final aunkar silent (his words).",
+   "verdict": "Item 3"
+  },
+  "ਮਨਿ": {
+   "tts_input": "ਮਨ",
+   "phonetic": "man",
+   "ipa": "mʌn",
+   "sound": "man — the LIGHT man. Final sihari silent.",
+   "verdict": "Items 2 and 3"
+  },
+  "ਮੰਨਿ": {
+   "tts_input": "ਮੰਨ",
+   "phonetic": "man",
+   "ipa": "mʌn",
+   "sound": "man — the tippi is written in the corpus and retained in the TTS input, but the engine's standing default is the LIGHT man (see defaults). Final sihari silent.",
+   "verdict": "Items 2 and 3"
+  }
+ },
+ "protected_words": {
+  "ਪਛੁਤਾਇ": {
+   "sound": "stands as written — medial aunkar sounded lightly, final glide smooth. Confirmed correct by his ear.",
+   "verdict": "Item 4"
+  },
+  "ਜਾਇ": {
+   "sound": "stands as written — smooth glide jaa-ay. Confirmed correct by his ear.",
+   "verdict": "Item 4"
+  },
+  "ਹੋਇ": {
+   "sound": "stands as written — smooth glide ho-ay. Confirmed correct by his ear.",
+   "verdict": "Item 4"
+  },
+  "ਕੋਇ": {
+   "sound": "stands as written — smooth glide ko-ay. Confirmed correct by his ear.",
+   "verdict": "Item 4"
+  }
+ },
+ "defaults": {
+  "nasal_weight": {
+   "value": "light",
+   "rule": "Between the light man and the strong mann, the engine default is the LIGHT man, everywhere. His words: 'There are two — both are correct... but you use the light man — that's the one which is prevailing, and it will stand. Everywhere.'",
+   "verdict": "Item 2"
+  }
+ },
+ "pauses": {
+  "pooran_vishraam_ms": 600,
+  "rule": "A pause of ~600 ms (pooran-vishraam) at each ॥, as in the corrected Pauri 12 render approved in Item 5.",
+  "verdict": "Item 5"
+ },
+ "verse_marker": {
+  "rule": "॥N॥ is display-only. It is stripped from TTS input and NEVER spoken (a synthesiser must never be asked to read ੧੨ aloud).",
+  "verdict": "Item 5"
+ },
+ "approved_lines": [
+  {
+   "verse_id": 85,
+   "display": "ਮੰਨੇ ਕੀ ਗਤਿ ਕਹੀ ਨ ਜਾਇ ॥",
+   "tts_input": "ਮੰਨੇ ਕੀ ਗਤ ਕਹੀ ਨ ਜਾਇ"
+  },
+  {
+   "verse_id": 86,
+   "display": "ਜੇ ਕੋ ਕਹੈ ਪਿਛੈ ਪਛੁਤਾਇ ॥",
+   "tts_input": "ਜੇ ਕੋ ਕਹੈ ਪਿਛੈ ਪਛੁਤਾਇ"
+  },
+  {
+   "verse_id": 87,
+   "display": "ਕਾਗਦਿ ਕਲਮ ਨ ਲਿਖਣਹਾਰੁ ॥",
+   "tts_input": "ਕਾਗਦ ਕਲਮ ਨ ਲਿਖਣਹਾਰ"
+  },
+  {
+   "verse_id": 88,
+   "display": "ਮੰਨੇ ਕਾ ਬਹਿ ਕਰਨਿ ਵੀਚਾਰੁ ॥",
+   "tts_input": "ਮੰਨੇ ਕਾ ਬੈਹ ਕਰਨ ਵੀਚਾਰ"
+  },
+  {
+   "verse_id": 89,
+   "display": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+   "tts_input": "ਐਸਾ ਨਾਮ ਨਿਰੰਜਨ ਹੋਇ"
+  },
+  {
+   "verse_id": 90,
+   "display": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੨॥",
+   "tts_input": "ਜੇ ਕੋ ਮੰਨ ਜਾਣੈ ਮਨ ਕੋਇ"
+  }
+ ],
+ "full_pauri_verdict": "Item 5: the fully corrected Pauri 12 render (beh; silenced endings; light man; pauses at each ॥; ॥੧੨॥ never spoken) was approved by Mister Dobby's ear — 'Yeah, B is fine.' The six lines above are the engine's ear-approved lines. A line that is not in approved_lines has NO ear-approved pass, whatever word mappings it contains, and the ear gate (vyakaran.py) renders it in silent mode rather than guessing."
+}

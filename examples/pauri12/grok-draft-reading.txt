@@ -1,0 +1,20 @@
+Pauri 12 readings — built-in rules vs Grok DRAFT rules (unverified)
+
+L1 built-in ipa: mənneː kiː ɡət̪ɪ kəɦiː nə dʒaːɪ
+L1 grok-draft ipa: mənneː kiː ɡət̪ɪ kəɦiː nə dʒäːɪ
+
+L2 built-in ipa: dʒeː koː kəɦɛː pɪtʃʰɛː pətʃʰʊt̪aːɪ
+L2 grok-draft ipa: dʒeː koː kəɦɛː pɪtʃʰɛː pətʃʰʊt̪äːɪ
+
+L3 built-in ipa: kaːɡəd̪ɪ kələm nə lɪkʰəɳəɦaːɾʊ
+L3 grok-draft ipa: käːɡəd̪ɪ kələm nə lɪkʰəɳəɦäːɾʊ
+
+L4 built-in ipa: mənneː kaː bəɦɪ kəɾənɪ ʋiːtʃaːɾʊ
+L4 grok-draft ipa: mənneː käː bəɦɪ kəɾənɪ ʋiːtʃäːɾʊ
+
+L5 built-in ipa: ɛːsaː naːmʊ nɪɾəñdʒənʊ ɦoːɪ
+L5 grok-draft ipa: ɛːsäː näːmʊ nɪɾəñdʒənʊ ɦoːɪ
+
+L6 built-in ipa: dʒeː koː mənnɪ dʒaːɳɛː mənɪ koːɪ
+L6 grok-draft ipa: dʒeː koː mənnɪ dʒäːɳɛː mənɪ koːɪ
+

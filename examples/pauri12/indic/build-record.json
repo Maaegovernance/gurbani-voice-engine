@@ -1,0 +1,77 @@
+{
+ "passage_sha256": "9f818f16070aec96bc75ed097def46d68d0ec5fadf3a8a7e11b6d937d0b5d03f",
+ "source_sha256": "da43d8f276aadd65f0f013e7b44ab475f6af9a80990a6431ff9b160c60bd057e",
+ "backend": "indic",
+ "rule_set": "built-in",
+ "video": "examples/pauri12/indic/pauri12-vertical.mp4",
+ "duration_s": 36.0,
+ "width": 1080,
+ "height": 1920,
+ "segments": [
+  {
+   "line": 1,
+   "start": 1.0,
+   "end": 6.6,
+   "window_s": 5.6,
+   "audio_s": 2.059,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੇ ਕੀ ਗਤਿ ਕਹੀ ਨ ਜਾਇ ॥",
+   "phonetic": "manne kī gati kahī na jāi"
+  },
+  {
+   "line": 2,
+   "start": 6.6,
+   "end": 12.2,
+   "window_s": 5.6,
+   "audio_s": 2.432,
+   "fits": true,
+   "gurmukhi": "ਜੇ ਕੋ ਕਹੈ ਪਿਛੈ ਪਛੁਤਾਇ ॥",
+   "phonetic": "je ko kahai pichai pachutāi"
+  },
+  {
+   "line": 3,
+   "start": 12.2,
+   "end": 17.8,
+   "window_s": 5.6,
+   "audio_s": 2.635,
+   "fits": true,
+   "gurmukhi": "ਕਾਗਦਿ ਕਲਮ ਨ ਲਿਖਣਹਾਰੁ ॥",
+   "phonetic": "kāgadi kalam na likhaṇahāru"
+  },
+  {
+   "line": 4,
+   "start": 17.8,
+   "end": 23.7,
+   "window_s": 5.9,
+   "audio_s": 2.411,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੇ ਕਾ ਬਹਿ ਕਰਨਿ ਵੀਚਾਰੁ ॥",
+   "phonetic": "manne kā bahi karani vīcāru"
+  },
+  {
+   "line": 5,
+   "start": 23.7,
+   "end": 29.3,
+   "window_s": 5.6,
+   "audio_s": 2.144,
+   "fits": true,
+   "gurmukhi": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+   "phonetic": "aisā nāmu nirañjanu hoi"
+  },
+  {
+   "line": 6,
+   "start": 29.3,
+   "end": 34.8,
+   "window_s": 5.5,
+   "audio_s": 2.219,
+   "fits": true,
+   "gurmukhi": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੨॥",
+   "phonetic": "je ko manni jāṇai mani koi"
+  }
+ ],
+ "standard_met": {
+  "duration_36s": true,
+  "vertical_1080x1920": true,
+  "all_segments_fit": true
+ }
+}

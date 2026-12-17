@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gurmukhi-engine"
+version = "0.1.0"
+description = "Open-source Gurmukhi voice and video engine: corpus-exact Gurbani text, a Gurmukhi-first pronunciation layer, pluggable speech backends, synchronised captions and vertical video."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+verify = ["faster-whisper>=1.0"]   # ASR verification loop (Punjabi)
+mms = ["torch", "transformers", "soundfile"]  # local neural backend (weights CC-BY-NC-4.0)
+indic = ["torch", "huggingface_hub", "safetensors", "soundfile"]  # local neural backend (weights CC-BY-4.0)
+
+[project.scripts]
+gurmukhi-engine = "gurmukhi_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# tests/sttm_asr_test.py is a standalone survey script (run manually,
+# per verify.py), not a unit test — collect only test_*.py modules.
+python_files = ["test_*.py"]

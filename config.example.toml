@@ -1,0 +1,19 @@
+# Gurmukhi Engine configuration template.
+# Copy to config.toml and fill in locally. NEVER commit a filled config.toml.
+# Credentials may also come from the environment, which takes precedence:
+#   AZURE_SPEECH_KEY, AZURE_SPEECH_REGION
+
+[azure]
+# Azure Speech resource (free F0 tier is enough: 0.5M characters/month).
+# Create the resource in your own Azure account, then paste its key + region.
+key = ""
+region = ""            # e.g. "uksouth", "eastus", "centralindia"
+voice = "pa-IN-OjasNeural"   # or "pa-IN-VaaniNeural"
+
+[engine]
+backend = "azure"      # azure | espeak | silent   (silent = no-narration mode)
+final_mukta = "drop"   # drop | keep  — word-final inherent vowel in speech
+
+[paths]
+# The held corpus (Sri Guru Granth Sahib, Unicode Gurmukhi + BaniDB ang JSONs).
+corpus_dir = "../guru-granth-sahib-full-text"

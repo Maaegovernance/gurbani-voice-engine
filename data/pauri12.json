@@ -1,0 +1,38 @@
+{
+ "ang": 3,
+ "lines": [
+  {
+   "verse_id": 85,
+   "text": "ਮੰਨੇ ਕੀ ਗਤਿ ਕਹੀ ਨ ਜਾਇ ॥",
+   "translation_en": "The state of the faithful cannot be described."
+  },
+  {
+   "verse_id": 86,
+   "text": "ਜੇ ਕੋ ਕਹੈ ਪਿਛੈ ਪਛੁਤਾਇ ॥",
+   "translation_en": "One who tries to describe this shall regret the attempt."
+  },
+  {
+   "verse_id": 87,
+   "text": "ਕਾਗਦਿ ਕਲਮ ਨ ਲਿਖਣਹਾਰੁ ॥",
+   "translation_en": "No paper, no pen, no scribe"
+  },
+  {
+   "verse_id": 88,
+   "text": "ਮੰਨੇ ਕਾ ਬਹਿ ਕਰਨਿ ਵੀਚਾਰੁ ॥",
+   "translation_en": "can record the state of the faithful."
+  },
+  {
+   "verse_id": 89,
+   "text": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+   "translation_en": "Such is the Name of the Immaculate Lord."
+  },
+  {
+   "verse_id": 90,
+   "text": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੨॥",
+   "translation_en": "Only one who has faith comes to know such a state of mind. ||12||"
+  }
+ ],
+ "sha256_lines": "9f818f16070aec96bc75ed097def46d68d0ec5fadf3a8a7e11b6d937d0b5d03f",
+ "source_file": "guru-granth-sahib-gurmukhi-unicode.txt",
+ "source_sha256": "da43d8f276aadd65f0f013e7b44ab475f6af9a80990a6431ff9b160c60bd057e"
+}
