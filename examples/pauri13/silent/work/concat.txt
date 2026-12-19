@@ -1,0 +1,8 @@
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/intro.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg01.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg02.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg03.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg04.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg05.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/seg06.wav'
+file '/workspace/gurbani-voice-engine/examples/pauri13/silent/work/outro.wav'

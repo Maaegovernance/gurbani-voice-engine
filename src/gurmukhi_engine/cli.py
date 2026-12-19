@@ -25,7 +25,7 @@ import tomllib
 from pathlib import Path
 
 from .backends import MissingCredentialError, get_backend
-from .corpus import Corpus, pauri12
+from .corpus import PASSAGES, Corpus, pauri12
 from .pronunciation import RuleSet, pronounce_passage
 from .table import PronunciationTable
 
@@ -41,7 +41,7 @@ def _passage_and_ir(args):
     cfg = _load_config(args.config)
     corpus_dir = (cfg.get("paths", {}) or {}).get("corpus_dir") or args.corpus_dir
     corpus = Corpus(corpus_dir)
-    passage = pauri12(corpus)
+    passage = PASSAGES[getattr(args, "passage", "pauri12")]["loader"](corpus)
     table = PronunciationTable.load(args.table) if args.table else PronunciationTable()
     rules = RuleSet.from_json(args.phoneme_table) if args.phoneme_table else RuleSet()
     ir = pronounce_passage([l.text for l in passage.lines], table=table,
@@ -52,6 +52,8 @@ def _passage_and_ir(args):
 def cmd_extract(args) -> int:
     cfg, corpus, passage, _ir, _rules = _passage_and_ir(args)
     rec = passage.to_dict()
+    if not args.out:
+        args.out = f"data/{_passage_name(args)}.json"
     rec["source_file"] = corpus.text_path.name
     rec["source_sha256"] = corpus.source_sha256()
     out = Path(args.out)
@@ -84,6 +86,37 @@ def _speak(args, cfg, ir, out_dir: Path) -> list[Path]:
     return files
 
 
+def _passage_name(args) -> str:
+    return getattr(args, "passage", "pauri12")
+
+
+def _draft_passage_gate(args, prepared):
+    """Passage-level ear gate for a passage whose pronunciation is DRAFT.
+
+    The line gate in vyakaran.py matches approved lines letter-for-letter.
+    Pauri 13 line 5 (ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥) is letter-identical to the
+    ear-approved Pauri 12 line 5, so the line gate alone would voice it.
+    Until Mister Dobby ear-approves Pauri 13 itself, every line of a
+    DRAFT passage is held silent — the first-class no-narration mode.
+    Pauri 12 (ear_status APPROVED) is never affected.
+    """
+    if prepared is None:
+        return prepared
+    spec = PASSAGES[_passage_name(args)]
+    if spec["ear_status"] == "APPROVED":
+        return prepared
+    for p in prepared:
+        shared = p.ear_approved
+        p.ear_approved = False
+        p.gate_reason = (
+            f"{_passage_name(args)} pronunciation is DRAFT — not yet "
+            "ear-approved by Mister Dobby — silent mode"
+            + (" (line text matches an ear-approved Pauri 12 line, but "
+               "that approval is not extended to this passage until his "
+               "ear says so)" if shared else ""))
+    return prepared
+
+
 def _approved(args, passage):
     """(ApprovedRules, prepared lines) when --approved-rules is given,
     else (None, None). The prepared lines carry the ear gate's
@@ -94,7 +127,7 @@ def _approved(args, passage):
 
     rules = ApprovedRules.load(args.approved_rules)
     prepared = prepare_passage([l.text for l in passage.lines], rules)
-    return rules, prepared
+    return rules, _draft_passage_gate(args, prepared)
 
 
 def cmd_prepare(args) -> int:
@@ -104,6 +137,11 @@ def cmd_prepare(args) -> int:
         return 2
     rules, prepared = _approved(args, passage)
     print(f"# approved rules: {rules.status}")
+    spec = PASSAGES[_passage_name(args)]
+    if spec["ear_status"] != "APPROVED":
+        print(f"# passage {_passage_name(args)}: pronunciation "
+              f"{spec['ear_status']} — every line held silent by the "
+              "passage-level ear gate")
     for i, p in enumerate(prepared, 1):
         print(f"L{i}  display: {p.display_text}")
         print(f"    tts:     {p.tts_text}")
@@ -138,6 +176,8 @@ def cmd_build(args) -> int:
     from .render import render
 
     cfg, corpus, passage, ir, rules = _passage_and_ir(args)
+    if not args.out_dir:
+        args.out_dir = f"build/{_passage_name(args)}"
     out_dir = Path(args.out_dir)
     approved, prepared = _approved(args, passage)
     gate_records = None
@@ -156,7 +196,7 @@ def cmd_build(args) -> int:
         print(str(e), file=sys.stderr)
         return 2
     result = render(passage, ir, audio, Path(args.background),
-                    out_dir / "pauri12-vertical.mp4", out_dir / "work",
+                    out_dir / f"{_passage_name(args)}-vertical.mp4", out_dir / "work",
                     backend_name=args.backend)
     record = {
         "passage_sha256": passage.sha256,
@@ -174,6 +214,11 @@ def cmd_build(args) -> int:
             "all_segments_fit": all(s["fits"] for s in result.segments),
         },
     }
+    spec = PASSAGES[_passage_name(args)]
+    if spec["ear_status"] != "APPROVED":
+        record["passage"] = _passage_name(args)
+        record["passage_pronunciation_status"] = spec["ear_status"]
+        record["draft_rules"] = spec["draft_rules"]
     if approved is not None:
         record["approved_rules"] = approved.status
         record["ear_gate"] = [
@@ -213,6 +258,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="handmade pronunciation table (JSON)")
     ap.add_argument("--phoneme-table", default=None,
                     help="phoneme rule overrides (JSON, draft-marked)")
+    ap.add_argument("--passage", default="pauri12",
+                    choices=sorted(PASSAGES),
+                    help="reference passage (default: pauri12, the "
+                         "ear-approved v1 passage; pauri13 is DRAFT "
+                         "and is held silent by the ear gate)")
     ap.add_argument("--approved-rules", default=None,
                     help="ear-approved pronunciation rules (JSON, "
                          "APPROVED status only) — enables the Vyakaran "
@@ -220,7 +270,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("extract")
-    p.add_argument("--out", default="data/pauri12.json")
+    p.add_argument("--out", default=None,
+                   help="default: data/<passage>.json")
     p.set_defaults(fn=cmd_extract)
 
     p = sub.add_parser("pronounce")
@@ -239,7 +290,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--backend", default="azure",
                    choices=["azure", "indic", "espeak", "silent", "mms"])
     p.add_argument("--background", required=True)
-    p.add_argument("--out-dir", default="build/pauri12")
+    p.add_argument("--out-dir", default=None,
+                   help="default: build/<passage>")
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("verify")

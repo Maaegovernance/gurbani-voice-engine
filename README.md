@@ -41,6 +41,17 @@ gate in `vyakaran.py`: a line with no ear-approved pass is rendered
 in silent mode, never guessed at. Every other pronunciation rule
 in the project remains draft or built-in — see *Data status* below.
 
+The next reference passage, Japji Sahib **Pauri 13 (Ang 3)** — six
+lines, BaniDB verseIds 91–96 — was added on 19 December 2026 through
+the same pipeline (`--passage pauri13`). Its text is corpus-exact
+(`data/pauri13.json`, SHA-256 inside), but its **pronunciation is
+DRAFT**: none of its rules is ear-approved yet. A passage-level ear
+gate in `cli.py` therefore holds **every** Pauri 13 line in silent
+mode, including line 5, which is letter-identical to the
+ear-approved Pauri 12 line 5 — that approval is not extended to
+Pauri 13 until Mister Dobby's ear says so. Pauri 12 behaviour is
+unchanged.
+
 ## Layout
 
 ```
@@ -71,7 +82,14 @@ data/
   phoneme-rules.grok-draft.json   Grok's drafted phoneme table —
                                   **DRAFT / UNVERIFIED** (see below)
   pronunciation-table.example.json  empty template for the handmade table
+  pauri13.json                    Pauri 13 passage record (SHA-256 inside)
+  pronunciation-rules.pauri13.draft.json
+                                  Pauri 13 pronunciation — **DRAFT**
 examples/pauri12/   background frame, example builds + build records
+examples/pauri13/   Pauri 13 (pronunciation DRAFT): background frame,
+                    silent render held by the ear gate, espeak
+                    temporary-sample render, pronunciation IR, ear
+                    checklist
 tests/              unit tests + survey test artifacts (audio, ASR results)
 incoming/           landing zone for Council material (see incoming/README.md)
 ```
@@ -84,6 +102,11 @@ pip install -e .                      # core (Pillow only)
 
 gurmukhi-engine --corpus-dir /path/to/guru-granth-sahib-full-text extract
 gurmukhi-engine --corpus-dir ... pronounce
+
+# Pauri 13 (pronunciation DRAFT — the ear gate holds every line silent):
+gurmukhi-engine --corpus-dir ... --passage pauri13 extract
+gurmukhi-engine --corpus-dir ... --passage pauri13 --approved-rules data/pronunciation-rules.approved.json prepare
+gurmukhi-engine --corpus-dir ... --passage pauri13 --approved-rules data/pronunciation-rules.approved.json build --backend silent --background examples/pauri13/background-frame.jpg
 gurmukhi-engine --corpus-dir ... build --backend silent \
     --background examples/pauri12/background-frame.jpg --out-dir build/silent
 
@@ -137,6 +160,20 @@ what is needed.
   build record. Grok's framing, kept with the data: two output
   modes may be needed — *modern spoken* and *traditional
   paath/kirtan* — and the orthography is never altered either way.
+- `data/pauri13.json` is the Pauri 13 passage record, extracted by
+  `corpus.py` (Ang 3, verseIds 91–96) with its SHA-256. The held
+  corpus is not redistributed here; the copy used for this
+  extraction was rebuilt from the BaniDB API (all 1430 angs), so its
+  `source_sha256` differs from the development corpus hash recorded
+  for Pauri 12, while the Pauri 12 lines themselves re-extract
+  identically. The six Pauri 13 lines agree with the ShabadOS
+  database (4.8.7) once ShabadOS's vishraam punctuation is set aside.
+- `data/pronunciation-rules.pauri13.draft.json` is **DRAFT —
+  UNVERIFIED** (19 December 2026). It records the built-in readings
+  of the six Pauri 13 lines and the points for Mister Dobby's ear
+  (final sihari in ਸੁਰਤਿ ਬੁਧਿ ਸੁਧਿ ਮੁਹਿ ਸਾਥਿ; ਮੰਨੈ; ਭਵਣ; the glides;
+  whether the Pauri 12 approval of the shared lines carries over).
+  Nothing in it is approved, and `vyakaran.py` refuses to load it.
 - `data/pronunciation-table.example.json` ships empty on purpose:
   the handmade table is Mister Dobby's own work, and no
   pronunciation is invented for him.

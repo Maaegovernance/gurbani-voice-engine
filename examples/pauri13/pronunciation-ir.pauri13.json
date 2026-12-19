@@ -1,0 +1,264 @@
+{
+ "_status": "Pronunciation IR for Japji Sahib Pauri 13 (Ang 3) from the built-in rules — DRAFT / UNVERIFIED, awaiting ear review.",
+ "passage_sha256": "9a375f2137ded90121a8824abd1b8f7f8769ec244ca786096d7494c2a03f85b8",
+ "rule_set": "built-in",
+ "lines": [
+  {
+   "line": 1,
+   "verse_id": 91,
+   "display": "ਮੰਨੈ ਸੁਰਤਿ ਹੋਵੈ ਮਨਿ ਬੁਧਿ ॥",
+   "speech_text": "ਮੰਨੈ ਸੁਰਤਿ ਹੋਵੈ ਮਨਿ ਬੁਧਿ",
+   "phonetic": "mannai surati hovai mani budhi",
+   "ipa": "mənnɛː sʊɾət̪ɪ ɦoːʋɛː mənɪ bʊd̪ʱɪ",
+   "verse_marker": null,
+   "pauses": [
+    {
+     "after_word": 4,
+     "kind": "long",
+     "ms": 700
+    }
+   ],
+   "words": [
+    {
+     "gurmukhi": "ਮੰਨੈ",
+     "phonetic": "mannai",
+     "ipa": "mənnɛː"
+    },
+    {
+     "gurmukhi": "ਸੁਰਤਿ",
+     "phonetic": "surati",
+     "ipa": "sʊɾət̪ɪ"
+    },
+    {
+     "gurmukhi": "ਹੋਵੈ",
+     "phonetic": "hovai",
+     "ipa": "ɦoːʋɛː"
+    },
+    {
+     "gurmukhi": "ਮਨਿ",
+     "phonetic": "mani",
+     "ipa": "mənɪ"
+    },
+    {
+     "gurmukhi": "ਬੁਧਿ",
+     "phonetic": "budhi",
+     "ipa": "bʊd̪ʱɪ"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "verse_id": 92,
+   "display": "ਮੰਨੈ ਸਗਲ ਭਵਣ ਕੀ ਸੁਧਿ ॥",
+   "speech_text": "ਮੰਨੈ ਸਗਲ ਭਵਣ ਕੀ ਸੁਧਿ",
+   "phonetic": "mannai sagal pavaṇ kī sudhi",
+   "ipa": "mənnɛː səɡəl pəʋəɳ kiː sʊd̪ʱɪ",
+   "verse_marker": null,
+   "pauses": [
+    {
+     "after_word": 4,
+     "kind": "long",
+     "ms": 700
+    }
+   ],
+   "words": [
+    {
+     "gurmukhi": "ਮੰਨੈ",
+     "phonetic": "mannai",
+     "ipa": "mənnɛː"
+    },
+    {
+     "gurmukhi": "ਸਗਲ",
+     "phonetic": "sagal",
+     "ipa": "səɡəl"
+    },
+    {
+     "gurmukhi": "ਭਵਣ",
+     "phonetic": "pavaṇ",
+     "ipa": "pəʋəɳ"
+    },
+    {
+     "gurmukhi": "ਕੀ",
+     "phonetic": "kī",
+     "ipa": "kiː"
+    },
+    {
+     "gurmukhi": "ਸੁਧਿ",
+     "phonetic": "sudhi",
+     "ipa": "sʊd̪ʱɪ"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "verse_id": 93,
+   "display": "ਮੰਨੈ ਮੁਹਿ ਚੋਟਾ ਨਾ ਖਾਇ ॥",
+   "speech_text": "ਮੰਨੈ ਮੁਹਿ ਚੋਟਾ ਨਾ ਖਾਇ",
+   "phonetic": "mannai muhi coṭā nā khāi",
+   "ipa": "mənnɛː mʊɦɪ tʃoːʈaː naː kʰaːɪ",
+   "verse_marker": null,
+   "pauses": [
+    {
+     "after_word": 4,
+     "kind": "long",
+     "ms": 700
+    }
+   ],
+   "words": [
+    {
+     "gurmukhi": "ਮੰਨੈ",
+     "phonetic": "mannai",
+     "ipa": "mənnɛː"
+    },
+    {
+     "gurmukhi": "ਮੁਹਿ",
+     "phonetic": "muhi",
+     "ipa": "mʊɦɪ"
+    },
+    {
+     "gurmukhi": "ਚੋਟਾ",
+     "phonetic": "coṭā",
+     "ipa": "tʃoːʈaː"
+    },
+    {
+     "gurmukhi": "ਨਾ",
+     "phonetic": "nā",
+     "ipa": "naː"
+    },
+    {
+     "gurmukhi": "ਖਾਇ",
+     "phonetic": "khāi",
+     "ipa": "kʰaːɪ"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "verse_id": 94,
+   "display": "ਮੰਨੈ ਜਮ ਕੈ ਸਾਥਿ ਨ ਜਾਇ ॥",
+   "speech_text": "ਮੰਨੈ ਜਮ ਕੈ ਸਾਥਿ ਨ ਜਾਇ",
+   "phonetic": "mannai jam kai sāthi na jāi",
+   "ipa": "mənnɛː dʒəm kɛː saːt̪ʰɪ nə dʒaːɪ",
+   "verse_marker": null,
+   "pauses": [
+    {
+     "after_word": 5,
+     "kind": "long",
+     "ms": 700
+    }
+   ],
+   "words": [
+    {
+     "gurmukhi": "ਮੰਨੈ",
+     "phonetic": "mannai",
+     "ipa": "mənnɛː"
+    },
+    {
+     "gurmukhi": "ਜਮ",
+     "phonetic": "jam",
+     "ipa": "dʒəm"
+    },
+    {
+     "gurmukhi": "ਕੈ",
+     "phonetic": "kai",
+     "ipa": "kɛː"
+    },
+    {
+     "gurmukhi": "ਸਾਥਿ",
+     "phonetic": "sāthi",
+     "ipa": "saːt̪ʰɪ"
+    },
+    {
+     "gurmukhi": "ਨ",
+     "phonetic": "na",
+     "ipa": "nə"
+    },
+    {
+     "gurmukhi": "ਜਾਇ",
+     "phonetic": "jāi",
+     "ipa": "dʒaːɪ"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "verse_id": 95,
+   "display": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+   "speech_text": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ",
+   "phonetic": "aisā nāmu nirañjanu hoi",
+   "ipa": "ɛːsaː naːmʊ nɪɾəñdʒənʊ ɦoːɪ",
+   "verse_marker": null,
+   "pauses": [
+    {
+     "after_word": 3,
+     "kind": "long",
+     "ms": 700
+    }
+   ],
+   "words": [
+    {
+     "gurmukhi": "ਐਸਾ",
+     "phonetic": "aisā",
+     "ipa": "ɛːsaː"
+    },
+    {
+     "gurmukhi": "ਨਾਮੁ",
+     "phonetic": "nāmu",
+     "ipa": "naːmʊ"
+    },
+    {
+     "gurmukhi": "ਨਿਰੰਜਨੁ",
+     "phonetic": "nirañjanu",
+     "ipa": "nɪɾəñdʒənʊ"
+    },
+    {
+     "gurmukhi": "ਹੋਇ",
+     "phonetic": "hoi",
+     "ipa": "ɦoːɪ"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "verse_id": 96,
+   "display": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੩॥",
+   "speech_text": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ",
+   "phonetic": "je ko manni jāṇai mani koi",
+   "ipa": "dʒeː koː mənnɪ dʒaːɳɛː mənɪ koːɪ",
+   "verse_marker": 13,
+   "pauses": [],
+   "words": [
+    {
+     "gurmukhi": "ਜੇ",
+     "phonetic": "je",
+     "ipa": "dʒeː"
+    },
+    {
+     "gurmukhi": "ਕੋ",
+     "phonetic": "ko",
+     "ipa": "koː"
+    },
+    {
+     "gurmukhi": "ਮੰਨਿ",
+     "phonetic": "manni",
+     "ipa": "mənnɪ"
+    },
+    {
+     "gurmukhi": "ਜਾਣੈ",
+     "phonetic": "jāṇai",
+     "ipa": "dʒaːɳɛː"
+    },
+    {
+     "gurmukhi": "ਮਨਿ",
+     "phonetic": "mani",
+     "ipa": "mənɪ"
+    },
+    {
+     "gurmukhi": "ਕੋਇ",
+     "phonetic": "koi",
+     "ipa": "koːɪ"
+    }
+   ]
+  }
+ ]
+}

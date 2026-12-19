@@ -115,3 +115,26 @@ PAURI12 = dict(ang=3, first_verse_id=85, last_verse_id=90)
 
 def pauri12(corpus: Corpus) -> Passage:
     return corpus.get_passage(**PAURI12)
+
+
+# The next reference passage: Japji Pauri 13, Ang 3, BaniDB verseIds 91-96.
+# Added 19 December 2026. Its pronunciation is DRAFT until ear-approved
+# (see data/pronunciation-rules.pauri13.draft.json).
+PAURI13 = dict(ang=3, first_verse_id=91, last_verse_id=96)
+
+
+def pauri13(corpus: Corpus) -> Passage:
+    return corpus.get_passage(**PAURI13)
+
+
+# Passages the command line can select with --passage. Each entry:
+#   loader       — extracts the passage through the corpus door above
+#   ear_status   — DRAFT until the passage's own lines are ear-approved
+#   draft_rules  — the passage's DRAFT pronunciation rules (never APPROVED
+#                  by the machine), or None for the ear-approved passage
+PASSAGES = {
+    "pauri12": dict(loader=pauri12, ear_status="APPROVED",
+                    draft_rules=None),
+    "pauri13": dict(loader=pauri13, ear_status="DRAFT",
+                    draft_rules="data/pronunciation-rules.pauri13.draft.json"),
+}

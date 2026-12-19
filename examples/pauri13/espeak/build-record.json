@@ -1,0 +1,86 @@
+{
+ "passage_sha256": "9a375f2137ded90121a8824abd1b8f7f8769ec244ca786096d7494c2a03f85b8",
+ "source_sha256": "d8b070a049c2b01cd05410900b9d6149e6c0676b6186bebab9a90a8d8fa6a8b9",
+ "backend": "espeak",
+ "rule_set": "built-in",
+ "video": "examples/pauri13/espeak/pauri13-vertical.mp4",
+ "duration_s": 36.0,
+ "width": 1080,
+ "height": 1920,
+ "segments": [
+  {
+   "line": 1,
+   "start": 1.0,
+   "end": 6.6,
+   "window_s": 5.6,
+   "audio_s": 1.923,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੈ ਸੁਰਤਿ ਹੋਵੈ ਮਨਿ ਬੁਧਿ ॥",
+   "phonetic": "mannai surati hovai mani budhi"
+  },
+  {
+   "line": 2,
+   "start": 6.6,
+   "end": 12.2,
+   "window_s": 5.6,
+   "audio_s": 1.887,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੈ ਸਗਲ ਭਵਣ ਕੀ ਸੁਧਿ ॥",
+   "phonetic": "mannai sagal pavaṇ kī sudhi"
+  },
+  {
+   "line": 3,
+   "start": 12.2,
+   "end": 17.8,
+   "window_s": 5.6,
+   "audio_s": 1.747,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੈ ਮੁਹਿ ਚੋਟਾ ਨਾ ਖਾਇ ॥",
+   "phonetic": "mannai muhi coṭā nā khāi"
+  },
+  {
+   "line": 4,
+   "start": 17.8,
+   "end": 23.7,
+   "window_s": 5.9,
+   "audio_s": 1.89,
+   "fits": true,
+   "gurmukhi": "ਮੰਨੈ ਜਮ ਕੈ ਸਾਥਿ ਨ ਜਾਇ ॥",
+   "phonetic": "mannai jam kai sāthi na jāi"
+  },
+  {
+   "line": 5,
+   "start": 23.7,
+   "end": 29.3,
+   "window_s": 5.6,
+   "audio_s": 1.624,
+   "fits": true,
+   "gurmukhi": "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+   "phonetic": "aisā nāmu nirañjanu hoi"
+  },
+  {
+   "line": 6,
+   "start": 29.3,
+   "end": 34.8,
+   "window_s": 5.5,
+   "audio_s": 1.769,
+   "fits": true,
+   "gurmukhi": "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੩॥",
+   "phonetic": "je ko manni jāṇai mani koi"
+  }
+ ],
+ "standard_met": {
+  "duration_36s": true,
+  "vertical_1080x1920": true,
+  "all_segments_fit": true
+ },
+ "passage": "pauri13",
+ "passage_pronunciation_status": "DRAFT",
+ "draft_rules": "data/pronunciation-rules.pauri13.draft.json",
+ "note": "Ungated eSpeak NG temporary-sample render of the built-in (uncorrected) Pauri 13 readings, mirroring examples/pauri12/espeak. DRAFT pronunciation — not ear-approved, not a final-version voice; for ear review only.",
+ "backends_not_run": {
+  "indic": "not run on this box (torch / Indic model not installed) — omitted, not faked",
+  "azure": "not run (no Azure Speech credentials)",
+  "mms": "not run (optional neural backend not installed)"
+ }
+}
