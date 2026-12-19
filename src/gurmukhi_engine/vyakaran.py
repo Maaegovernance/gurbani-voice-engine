@@ -134,8 +134,16 @@ class PreparedLine:
         return ir
 
 
-def prepare_line(text: str, rules: ApprovedRules) -> PreparedLine:
-    """Run the Vyakaran pre-processor over one corpus line."""
+def prepare_line(text: str, rules: ApprovedRules,
+                 phonetics: str = "traditional") -> PreparedLine:
+    """Run the Vyakaran pre-processor over one corpus line.
+
+    phonetics — the phonetics the render is read through. The default,
+    "traditional", leaves every existing decision unchanged. For a
+    sunai line (Japji Pauris 9-12), a Hindi-phonetics render fails the
+    ear gate (DRAFT rule, Amardeep Singh, 19 December 2026), as does a
+    TTS input that lengthens a short matra or is written in Devanagari.
+    """
     verse_marker = None
     body = text
     m = _MARKER_RE.search(text)
@@ -189,12 +197,18 @@ def prepare_line(text: str, rules: ApprovedRules) -> PreparedLine:
         prepared.ear_approved = True
         prepared.gate_reason = (
             f"ear-approved (Mister Dobby, {rules.approved_date})")
+
+    # ---- Hindi-phonetics fail rule (DRAFT, 19 Dec 2026) --------------
+    failed, why = hindi_phonetics_check(text, prepared.tts_text, phonetics)
+    if failed:
+        prepared.ear_approved = False
+        prepared.gate_reason = why + " — silent mode"
     return prepared
 
 
-def prepare_passage(texts: list[str],
-                    rules: ApprovedRules) -> list[PreparedLine]:
-    return [prepare_line(t, rules) for t in texts]
+def prepare_passage(texts: list[str], rules: ApprovedRules,
+                    phonetics: str = "traditional") -> list[PreparedLine]:
+    return [prepare_line(t, rules, phonetics=phonetics) for t in texts]
 
 
 # ---------------------------------------------------------------- gated speech
@@ -237,3 +251,147 @@ def synthesise_prepared(prepared: list[PreparedLine], backend,
             "tts_input": p.tts_text,
         })
     return records
+
+
+# ---------------------------------------------------------------- traditional DRAFT rules
+#
+# Amardeep Singh's traditional-recitation dictation of 19 December 2026,
+# held as DRAFT data in
+# data/pronunciation-traditional-amardeep-draft-2026-12-19.json.
+# On 19 December 2026 he decided that these traditional rules are the
+# authoritative DRAFT input for the pronunciation IR. They stay DRAFT:
+# nothing here is APPROVED, and the displayed orthography is never
+# altered. They change how a word is SOUNDED (the paath), never how it
+# is written (the drishya).
+
+TRADITIONAL_DRAFT_FILE = "data/pronunciation-traditional-amardeep-draft-2026-12-19.json"
+
+# display word (corpus, untouched) -> traditional pronunciation (DRAFT)
+TRADITIONAL_DRAFT_PRONUNCIATION = {
+    "ਜਪੁ": {
+        "pronounced": "ਜਪ",
+        "devanagari": "जप",
+        "not": "जपु",
+        "where": "the Japji title (॥ ਜਪੁ ॥)",
+        "rule": "pronounced ਜਪ / जप, never जपु; the written Gurmukhi ਜਪੁ is kept unchanged",
+    },
+    "ਆਦਿ": {
+        "pronounced": "ਆਦਿ",
+        "devanagari": "आदि",
+        "not": "आदी",
+        "where": "the opening salok (ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥)",
+        "rule": "ਆਦਿ / आदि, the short form, never आदी",
+    },
+}
+
+# Japji Sahib "sunai" pauris 9-12 and the ear-approved Pauri 12, by
+# BaniDB verseId (Ang 2 verseIds 67-71, Ang 3 verseIds 72-90).
+SUNAI_PAURIS_9_TO_12_VERSE_IDS = frozenset(range(67, 91))
+
+# Hindi-phonetics defects named in the dictation: a short vowel read
+# long (matra changed). Checked on TTS input against the corpus word.
+_SHORT_TO_LONG = {"ਿ": "ੀ", "ੁ": "ੂ"}
+
+
+class TraditionalDraftRules:
+    """The 19 December 2026 traditional-recitation dictation, as DRAFT data.
+
+    The loader refuses a file that claims APPROVED: this data is draft
+    input for the IR, not ear-approved engine truth.
+    """
+
+    def __init__(self, raw: dict):
+        status = str(raw.get("_status", ""))
+        if not status.startswith("DRAFT") or "UNVERIFIED" not in status:
+            raise ValueError(
+                "traditional rules must be DRAFT / UNVERIFIED; got status: "
+                f"{status!r}")
+        self.raw = raw
+        self.status = status
+
+    @classmethod
+    def load(cls, path: str | Path) -> "TraditionalDraftRules":
+        return cls(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def traditional_pronunciation(word: str) -> dict | None:
+    """The DRAFT traditional pronunciation of a corpus word, or None."""
+    return TRADITIONAL_DRAFT_PRONUNCIATION.get(word)
+
+
+def _matra_lengthened(corpus_word: str, tts_word: str) -> bool:
+    """True if tts_word is corpus_word with a short matra made long."""
+    if len(corpus_word) != len(tts_word):
+        return False
+    diffs = [(a, b) for a, b in zip(corpus_word, tts_word) if a != b]
+    return bool(diffs) and all(_SHORT_TO_LONG.get(a) == b for a, b in diffs)
+
+
+def hindi_phonetics_check(display_text: str, tts_input: str | None = None,
+                          phonetics: str = "traditional") -> tuple[bool, str]:
+    """The Hindi-phonetics fail rule (DRAFT, Amardeep Singh, 19 Dec 2026).
+
+    For the sunai lines of Japji Sahib Pauris 9-12, a render read
+    through Hindi phonetics FAILS the ear gate: "Hindi-phonetics
+    reading changes matras and is the exact defect the engine exists
+    to prevent." A line is Hindi-phonetics when
+      * the render declares phonetics="hindi", or
+      * its TTS input lengthens a short matra of a corpus word
+        (e.g. ਗਿਆਨੁ -> ਗਿਆਨੂ, the dictated ਜ੍ਞਾਨੁ / ज्ञानु vs ज्ञानू), or
+      * its TTS input is written in Devanagari.
+    Returns (failed, reason). Lines outside the sunai pauris are not
+    judged by this rule (failed is False).
+    """
+    if not is_sunai_line(display_text):
+        return False, "not a sunai line (Pauris 9-12) — rule not applied"
+    if phonetics.lower().startswith("hindi"):
+        return True, ("Hindi-phonetics render of a sunai line (Pauris 9-12) "
+                      "— FAIL (traditional paath required; DRAFT rule, "
+                      "19 Dec 2026)")
+    if tts_input is not None:
+        if re.search(r"[\u0900-\u097F]", tts_input):
+            return True, ("TTS input is in Devanagari (Hindi script) for a "
+                          "sunai line — FAIL (DRAFT rule, 19 Dec 2026)")
+        corpus_words = [w for w in _MARKER_RE.sub(" ", display_text).split()
+                        if w != VISHRAAM]
+        tts_words = tts_input.split()
+        if len(corpus_words) == len(tts_words):
+            for cw, tw in zip(corpus_words, tts_words):
+                if _matra_lengthened(cw, tw):
+                    return True, (
+                        f"TTS input {tw} lengthens a short matra of {cw} "
+                        "(Hindi-phonetics matra change) — FAIL (DRAFT rule, "
+                        "19 Dec 2026)")
+    return False, "no Hindi-phonetics reading detected"
+
+
+def is_sunai_line(display_text: str) -> bool:
+    return display_text in _SUNAI_LINES
+
+
+# Corpus-exact sunai lines (Pauris 9-12), Ang 2 verseIds 67-71 and
+# Ang 3 verseIds 72-90, as extracted by corpus.py from BaniDB.
+_SUNAI_LINES = frozenset({
+    "ਸੁਣਿਐ ਈਸਰੁ ਬਰਮਾ ਇੰਦੁ ॥",
+    "ਸੁਣਿਐ ਮੁਖਿ ਸਾਲਾਹਣ ਮੰਦੁ ॥",
+    "ਸੁਣਿਐ ਜੋਗ ਜੁਗਤਿ ਤਨਿ ਭੇਦ ॥",
+    "ਸੁਣਿਐ ਸਾਸਤ ਸਿਮ੍ਰਿਤਿ ਵੇਦ ॥",
+    "ਨਾਨਕ ਭਗਤਾ ਸਦਾ ਵਿਗਾਸੁ ॥",
+    "ਸੁਣਿਐ ਦੂਖ ਪਾਪ ਕਾ ਨਾਸੁ ॥੯॥",
+    "ਸੁਣਿਐ ਸਤੁ ਸੰਤੋਖੁ ਗਿਆਨੁ ॥",
+    "ਸੁਣਿਐ ਅਠਸਠਿ ਕਾ ਇਸਨਾਨੁ ॥",
+    "ਸੁਣਿਐ ਪੜਿ ਪੜਿ ਪਾਵਹਿ ਮਾਨੁ ॥",
+    "ਸੁਣਿਐ ਲਾਗੈ ਸਹਜਿ ਧਿਆਨੁ ॥",
+    "ਸੁਣਿਐ ਦੂਖ ਪਾਪ ਕਾ ਨਾਸੁ ॥੧੦॥",
+    "ਸੁਣਿਐ ਸਰਾ ਗੁਣਾ ਕੇ ਗਾਹ ॥",
+    "ਸੁਣਿਐ ਸੇਖ ਪੀਰ ਪਾਤਿਸਾਹ ॥",
+    "ਸੁਣਿਐ ਅੰਧੇ ਪਾਵਹਿ ਰਾਹੁ ॥",
+    "ਸੁਣਿਐ ਹਾਥ ਹੋਵੈ ਅਸਗਾਹੁ ॥",
+    "ਸੁਣਿਐ ਦੂਖ ਪਾਪ ਕਾ ਨਾਸੁ ॥੧੧॥",
+    "ਮੰਨੇ ਕੀ ਗਤਿ ਕਹੀ ਨ ਜਾਇ ॥",
+    "ਜੇ ਕੋ ਕਹੈ ਪਿਛੈ ਪਛੁਤਾਇ ॥",
+    "ਕਾਗਦਿ ਕਲਮ ਨ ਲਿਖਣਹਾਰੁ ॥",
+    "ਮੰਨੇ ਕਾ ਬਹਿ ਕਰਨਿ ਵੀਚਾਰੁ ॥",
+    "ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥",
+    "ਜੇ ਕੋ ਮੰਨਿ ਜਾਣੈ ਮਨਿ ਕੋਇ ॥੧੨॥",
+})

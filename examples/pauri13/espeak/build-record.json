@@ -82,5 +82,13 @@
   "indic": "not run on this box (torch / Indic model not installed) — omitted, not faked",
   "azure": "not run (no Azure Speech credentials)",
   "mms": "not run (optional neural backend not installed)"
- }
+ },
+ "corpus_note": {
+  "corpus_rebuild": true,
+  "source_sha256_recorded_here": "d8b070a049c2b01cd05410900b9d6149e6c0676b6186bebab9a90a8d8fa6a8b9",
+  "source_sha256_development_corpus_pauri12": "da43d8f276aadd65f0f013e7b44ab475f6af9a80990a6431ff9b160c60bd057e",
+  "explanation": "The original held corpus folder was not on the build machine. The corpus used for the Pauri 13 extraction was rebuilt from the BaniDB API (all 1430 angs: banidb-angs-json/ plus a Unicode text file assembled from those verses), so the source-file SHA-256 differs from the development corpus hash recorded for Pauri 12. The Pauri 12 lines re-extract identically (same lines, same passage SHA-256 9f818f16…). The six Pauri 13 lines agree with the ShabadOS database 4.8.7 once its vishraam punctuation is set aside. The passage SHA-256 covers the extracted lines, not the source file. Flagged for transparency."
+ },
+ "passage_scoped_approval": "Passage-scoped ear approval (Amardeep Singh, 19 December 2026): Pauri 12 approval does NOT carry over to Pauri 13, including lines 5 and 6 whose text matches Pauri 12. Each passage needs its own separate ear approval. Every Pauri 13 line, line 5 included, stays silent and unapproved until Amardeep ear-approves Pauri 13 itself.",
+ "traditional_draft_input": "data/pronunciation-traditional-amardeep-draft-2026-12-19.json (DRAFT / UNVERIFIED)"
 }

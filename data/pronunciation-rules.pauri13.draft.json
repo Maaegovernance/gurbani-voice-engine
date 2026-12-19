@@ -23,7 +23,7 @@
    "flags_for_ear_review": [
     "ਮੰਨੈ — tippi nasal + final dulainkar; confirm the traditional paath reading (mannai) and that it is not read through Hindi phonetics.",
     "ਸੁਰਤਿ, ਬੁਧਿ — final sihari: sounded in the built-in reading (surati, budhi) or silent as a grammatical final? The Pauri 12 verdict silenced grammatical finals, but that approval is scoped to Pauri 12; his ear must decide for Pauri 13.",
-    "ਮਨਿ — the Pauri 12 approved mapping gives the light man (ਮਨ); confirm whether it carries to Pauri 13."
+    "ਮਨਿ — the Pauri 12 approved mapping gives the light man (ਮਨ); Pauri 12 approval does not carry over, so Pauri 13 needs its own ear verdict."
    ]
   },
   {
@@ -93,7 +93,7 @@
    "ear_approved": false,
    "status": "DRAFT",
    "flags_for_ear_review": [
-    "Letter-identical to the ear-approved Pauri 12 line 5 (ਨਾਮੁ→ਨਾਮ, ਨਿਰੰਜਨੁ→ਨਿਰੰਜਨ, ਹੋਇ protected). Decide whether that approval carries over to Pauri 13; until then the passage-level ear gate holds it silent."
+    "Letter-identical to the ear-approved Pauri 12 line 5 (ਨਾਮੁ→ਨਾਮ, ਨਿਰੰਜਨੁ→ਨਿਰੰਜਨ, ਹੋਇ protected). Decided by Amardeep Singh on 19 December 2026: Pauri 12 approval does NOT carry over; Pauri 13 line 5 needs its own ear approval and stays silent until then."
    ]
   },
   {
@@ -109,9 +109,33 @@
    "ear_approved": false,
    "status": "DRAFT",
    "flags_for_ear_review": [
-    "Same words as the ear-approved Pauri 12 line 6; differs only in the display-only verse marker ॥੧੩॥ (never spoken). Decide whether the Pauri 12 approval carries over; until then held silent.",
+    "Same words as the ear-approved Pauri 12 line 6; differs only in the display-only verse marker ॥੧੩॥ (never spoken). Decided by Amardeep Singh on 19 December 2026: Pauri 12 approval does NOT carry over; Pauri 13 line 6 needs its own ear approval and stays silent until then.",
     "ਮੰਨਿ / ਮਨਿ — light man default in Pauri 12; confirm for Pauri 13."
    ]
   }
- ]
+ ],
+ "_passage_scoped_approval": "Passage-scoped ear approval (Amardeep Singh, 19 December 2026): Pauri 12 approval does NOT carry over to Pauri 13, including lines 5 and 6 whose text matches Pauri 12. Each passage needs its own separate ear approval. Every Pauri 13 line, line 5 included, stays silent and unapproved until Amardeep ear-approves Pauri 13 itself.",
+ "_traditional_draft_input": {
+  "source": "data/pronunciation-traditional-amardeep-draft-2026-12-19.json",
+  "status": "DRAFT / UNVERIFIED — authoritative DRAFT input for the pronunciation IR by Amardeep Singh's decision of 19 December 2026; not APPROVED",
+  "register": "traditional paath (not Hindi-phonetics reading)",
+  "applies_to_pauri13": "Pauri 13 contains neither ਜਪੁ nor ਆਦਿ, and is not one of the sunai pauris 9-12; the traditional register governs its IR, and no Pauri 13 word is remapped by these rules.",
+  "rules": {
+   "ਜਪੁ": {
+    "pronounced": "ਜਪ",
+    "devanagari": "जप",
+    "not": "जपु",
+    "where": "the Japji title (॥ ਜਪੁ ॥)",
+    "rule": "pronounced ਜਪ / जप, never जपु; the written Gurmukhi ਜਪੁ is kept unchanged"
+   },
+   "ਆਦਿ": {
+    "pronounced": "ਆਦਿ",
+    "devanagari": "आदि",
+    "not": "आदी",
+    "where": "the opening salok (ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥)",
+    "rule": "ਆਦਿ / आदि, the short form, never आदी"
+   }
+  },
+  "hindi_phonetics_fail_rule": "For the sunai lines of Japji Pauris 9-12, any render read through Hindi phonetics fails the ear gate (vyakaran.hindi_phonetics_check / prepare_line). DRAFT."
+ }
 }

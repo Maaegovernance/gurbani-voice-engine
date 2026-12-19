@@ -45,5 +45,6 @@
   ],
   "dictated_line_exact": "जपੁ ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ",
   "dictated_line_note": "Preserved exactly as dictated (mixed script). Note for ear review: this dictated line writes जपੁ, while the dictated point above says जप, never जपु — left as dictated for Amardeep to clarify."
- }
+ },
+ "_decision_2026_12_19": "Amardeep Singh decided on 19 December 2026 that these traditional rules are the authoritative DRAFT input for the pronunciation IR. They remain DRAFT / UNVERIFIED; nothing here is APPROVED. Implemented in vyakaran.py: TRADITIONAL_DRAFT_PRONUNCIATION (ਜਪੁ pronounced ਜਪ, written form unchanged; ਆਦਿ never आदी) and the Hindi-phonetics fail rule for the sunai lines of Pauris 9-12."
 }

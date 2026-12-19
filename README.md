@@ -93,6 +93,13 @@ examples/pauri13/   Pauri 13 (pronunciation DRAFT): background frame,
                     silent render held by the ear gate, espeak
                     temporary-sample render, pronunciation IR, ear
                     checklist
+examples/listening-clips-2026-12-17/
+                    Pauri 12 A/B listening clips + Mister Dobby's
+                    ear verdicts
+examples/listening-clips-pauri13/
+                    Pauri 13 listening clips (full-line, phrase,
+                    word; espeak + silent), manifest.json, empty
+                    verdicts.md template — DRAFT
 tests/              unit tests + survey test artifacts (audio, ASR results)
 incoming/           landing zone for Council material (see incoming/README.md)
 ```
@@ -180,10 +187,32 @@ what is needed.
 - `data/pronunciation-traditional-amardeep-draft-2026-12-19.json` is
   **DRAFT / UNVERIFIED** — Amardeep Singh's 19 December 2026
   dictation on traditional recitation of the sunai pauris (9–12) and
-  the Japji opening / Mool Mantar; ear-approval pending.
+  the Japji opening / Mool Mantar; ear-approval pending. By his
+  decision of the same day it is the authoritative **DRAFT** input
+  for the pronunciation IR: ਜਪੁ (Japji title) is pronounced ਜਪ,
+  never जपु, while the written ਜਪੁ stays unchanged; ਆਦਿ, never आदी.
+  For the sunai lines of Pauris 9–12, `vyakaran.py` fails the ear
+  gate on any render read through Hindi phonetics (`--phonetics
+  hindi`, a lengthened short matra, or Devanagari TTS input); the
+  ear-approved Pauri 12 render is unaffected.
+- **Passage-scoped approval (19 December 2026):** Pauri 12 approval
+  does not carry over to Pauri 13, even where a line's text matches.
+  Every Pauri 13 line stays silent until Pauri 13 is ear-approved
+  on its own.
 - `data/pronunciation-table.example.json` ships empty on purpose:
   the handmade table is Mister Dobby's own work, and no
   pronunciation is invented for him.
+
+## How Amardeep listens
+
+The listening-clip folders, `examples/listening-clips-*/`, are the
+primary ear-review surface. Each clip is a `.wav` file committed to
+the repository, so Amardeep can open the folder on GitHub and play
+every clip directly in his browser — no command line, download or
+local setup required. `examples/listening-clips-pauri13/` holds the
+Pauri 13 clips (full-line, phrase-level and word-level), with
+`manifest.json` and an empty `verdicts.md` template awaiting his ear
+review. All Pauri 13 pronunciation is DRAFT.
 
 ## Verification
 

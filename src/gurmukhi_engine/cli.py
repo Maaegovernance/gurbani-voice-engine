@@ -96,6 +96,9 @@ def _draft_passage_gate(args, prepared):
     The line gate in vyakaran.py matches approved lines letter-for-letter.
     Pauri 13 line 5 (ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ ਹੋਇ ॥) is letter-identical to the
     ear-approved Pauri 12 line 5, so the line gate alone would voice it.
+    Amardeep Singh decided on 19 December 2026 that Pauri 12 approval
+    does NOT carry over to Pauri 13: each passage needs its own ear
+    approval, even where the text matches.
     Until Mister Dobby ear-approves Pauri 13 itself, every line of a
     DRAFT passage is held silent — the first-class no-narration mode.
     Pauri 12 (ear_status APPROVED) is never affected.
@@ -112,8 +115,9 @@ def _draft_passage_gate(args, prepared):
             f"{_passage_name(args)} pronunciation is DRAFT — not yet "
             "ear-approved by Mister Dobby — silent mode"
             + (" (line text matches an ear-approved Pauri 12 line, but "
-               "that approval is not extended to this passage until his "
-               "ear says so)" if shared else ""))
+               "Pauri 12 approval does not carry over: each passage "
+               "needs its own ear approval — Amardeep Singh, 19 Dec "
+               "2026)" if shared else ""))
     return prepared
 
 
@@ -126,7 +130,9 @@ def _approved(args, passage):
     from .vyakaran import ApprovedRules, prepare_passage
 
     rules = ApprovedRules.load(args.approved_rules)
-    prepared = prepare_passage([l.text for l in passage.lines], rules)
+    prepared = prepare_passage([l.text for l in passage.lines], rules,
+                               phonetics=getattr(args, "phonetics",
+                                                 "traditional"))
     return rules, _draft_passage_gate(args, prepared)
 
 
@@ -258,6 +264,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="handmade pronunciation table (JSON)")
     ap.add_argument("--phoneme-table", default=None,
                     help="phoneme rule overrides (JSON, draft-marked)")
+    ap.add_argument("--phonetics", default="traditional",
+                    choices=["traditional", "hindi"],
+                    help="phonetics a render is read through (default: "
+                         "traditional). 'hindi' makes every sunai line "
+                         "(Japji Pauris 9-12) fail the ear gate — DRAFT "
+                         "rule, 19 Dec 2026 — so it is rendered silent")
     ap.add_argument("--passage", default="pauri12",
                     choices=sorted(PASSAGES),
                     help="reference passage (default: pauri12, the "

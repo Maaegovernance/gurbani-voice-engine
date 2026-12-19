@@ -1,5 +1,5 @@
 {
- "_status": "Pronunciation IR for Japji Sahib Pauri 13 (Ang 3) from the built-in rules — DRAFT / UNVERIFIED, awaiting ear review.",
+ "_status": "Pronunciation IR for Japji Sahib Pauri 13 (Ang 3) — DRAFT / UNVERIFIED, awaiting ear review. Register: traditional paath, with Amardeep Singh's 19 December 2026 traditional rules as the authoritative DRAFT input.",
  "passage_sha256": "9a375f2137ded90121a8824abd1b8f7f8769ec244ca786096d7494c2a03f85b8",
  "rule_set": "built-in",
  "lines": [
@@ -44,7 +44,10 @@
      "phonetic": "budhi",
      "ipa": "bʊd̪ʱɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   },
   {
    "line": 2,
@@ -87,7 +90,10 @@
      "phonetic": "sudhi",
      "ipa": "sʊd̪ʱɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   },
   {
    "line": 3,
@@ -130,7 +136,10 @@
      "phonetic": "khāi",
      "ipa": "kʰaːɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   },
   {
    "line": 4,
@@ -178,7 +187,10 @@
      "phonetic": "jāi",
      "ipa": "dʒaːɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   },
   {
    "line": 5,
@@ -216,7 +228,10 @@
      "phonetic": "hoi",
      "ipa": "ɦoːɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   },
   {
    "line": 6,
@@ -258,7 +273,35 @@
      "phonetic": "koi",
      "ipa": "koːɪ"
     }
-   ]
+   ],
+   "ear_approved": false,
+   "status": "DRAFT",
+   "traditional_draft_pronunciation": null
   }
- ]
+ ],
+ "traditional_draft_input": {
+  "source": "data/pronunciation-traditional-amardeep-draft-2026-12-19.json",
+  "status": "DRAFT / UNVERIFIED — authoritative DRAFT input for the pronunciation IR by Amardeep Singh's decision of 19 December 2026; not APPROVED",
+  "register": "traditional paath (not Hindi-phonetics reading)",
+  "applies_to_pauri13": "Pauri 13 contains neither ਜਪੁ nor ਆਦਿ, and is not one of the sunai pauris 9-12; the traditional register governs its IR, and no Pauri 13 word is remapped by these rules.",
+  "rules": {
+   "ਜਪੁ": {
+    "pronounced": "ਜਪ",
+    "devanagari": "जप",
+    "not": "जपु",
+    "where": "the Japji title (॥ ਜਪੁ ॥)",
+    "rule": "pronounced ਜਪ / जप, never जपु; the written Gurmukhi ਜਪੁ is kept unchanged"
+   },
+   "ਆਦਿ": {
+    "pronounced": "ਆਦਿ",
+    "devanagari": "आदि",
+    "not": "आदी",
+    "where": "the opening salok (ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥)",
+    "rule": "ਆਦਿ / आदि, the short form, never आदी"
+   }
+  },
+  "hindi_phonetics_fail_rule": "For the sunai lines of Japji Pauris 9-12, any render read through Hindi phonetics fails the ear gate (vyakaran.hindi_phonetics_check / prepare_line). DRAFT."
+ },
+ "passage_scoped_approval": "Passage-scoped ear approval (Amardeep Singh, 19 December 2026): Pauri 12 approval does NOT carry over to Pauri 13, including lines 5 and 6 whose text matches Pauri 12. Each passage needs its own separate ear approval. Every Pauri 13 line, line 5 included, stays silent and unapproved until Amardeep ear-approves Pauri 13 itself.",
+ "ear_approved": false
 }
