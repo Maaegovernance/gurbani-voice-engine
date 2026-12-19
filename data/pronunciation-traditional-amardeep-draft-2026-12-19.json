@@ -1,0 +1,49 @@
+{
+ "_status": "DRAFT — Amardeep Singh's traditional-recitation dictation, 19 December 2026. UNVERIFIED. Ear-approval pending. This file is data, not engine truth: nothing in it is APPROVED, and it becomes engine truth only after Amardeep Singh (Mister Dobby) ear-approves it. Until then the engine default remains the built-in rule set and the ear-approved Pauri 12 data.",
+ "_source": "Amardeep Singh's voice dictation, 19 December 2026 — recorded exactly as dictated, including the mixed Devanagari/Gurmukhi script of the dictated lines.",
+ "_scope": "Pronunciation (paath) guidance only. The orthography of the bani is NEVER altered, in either output mode.",
+ "_cross_reference": "data/phoneme-rules.grok-draft.json (_modes) — Grok's DRAFT note that two output modes may be needed, modern spoken and traditional paath/kirtan, with the orthography never altered either way.",
+ "_modes": {
+  "note": "Amardeep's framing: two output modes may be needed — modern spoken and traditional paath/kirtan — orthography never altered either way. (Cross-reference: data/phoneme-rules.grok-draft.json, _modes.)",
+  "modern_spoken": "modern spoken Punjabi — not the register for the lines below",
+  "traditional_paath": "traditional paath/kirtan recitation — the register Amardeep requires for the lines below"
+ },
+ "sunai_pauris_9_to_12": {
+  "scope": "Pauris 9-12 (the 'sunai' pauris)",
+  "register": "traditional recitation, NOT Hindi-phonetics reading",
+  "dictated_lines": [
+   "सुनै सत संतोखु ज्ञानु",
+   "सुनै अठसठ का इसनानु",
+   "सुनै पढ़ै पावै मान",
+   "सुनै लागे सहज ध्यान",
+   "नानक भगत सदा विगासु",
+   "सुनै दुख पाप का नासा"
+  ],
+  "dictated_contrasts": [
+   {
+    "correct": "सुनै सत संतोखु ज्ञानु",
+    "not": "ज्ञानू",
+    "note": "as dictated: ज्ञानु, not ज्ञानू"
+   }
+  ],
+  "key_rule": "These must be read in traditional paath style. Hindi-phonetics reading changes matras and is the exact defect the engine exists to prevent.",
+  "ear_gate_requirement": "The vyakaran ear gate should treat any Hindi-phonetics render of these lines as a fail. (DRAFT requirement from the dictation; not yet encoded as an APPROVED gate rule.)"
+ },
+ "japji_opening_mool_mantar": {
+  "scope": "Japji opening / Mool Mantar pronunciation",
+  "dictated_points": [
+   {
+    "correct": "जप जी साहिब",
+    "not": "जपु जी साहिब",
+    "note": "जप, never जपु"
+   },
+   {
+    "correct": "आदि सच",
+    "not": "आदी सच",
+    "note": "ਆਦਿ, the short form, never आदी"
+   }
+  ],
+  "dictated_line_exact": "जपੁ ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ",
+  "dictated_line_note": "Preserved exactly as dictated (mixed script). Note for ear review: this dictated line writes जपੁ, while the dictated point above says जप, never जपु — left as dictated for Amardeep to clarify."
+ }
+}

@@ -85,6 +85,9 @@ data/
   pauri13.json                    Pauri 13 passage record (SHA-256 inside)
   pronunciation-rules.pauri13.draft.json
                                   Pauri 13 pronunciation — **DRAFT**
+  pronunciation-traditional-amardeep-draft-2026-12-19.json
+                                  Amardeep's 19 Dec 2026 dictation —
+                                  **DRAFT / UNVERIFIED**
 examples/pauri12/   background frame, example builds + build records
 examples/pauri13/   Pauri 13 (pronunciation DRAFT): background frame,
                     silent render held by the ear gate, espeak
@@ -174,6 +177,10 @@ what is needed.
   (final sihari in ਸੁਰਤਿ ਬੁਧਿ ਸੁਧਿ ਮੁਹਿ ਸਾਥਿ; ਮੰਨੈ; ਭਵਣ; the glides;
   whether the Pauri 12 approval of the shared lines carries over).
   Nothing in it is approved, and `vyakaran.py` refuses to load it.
+- `data/pronunciation-traditional-amardeep-draft-2026-12-19.json` is
+  **DRAFT / UNVERIFIED** — Amardeep Singh's 19 December 2026
+  dictation on traditional recitation of the sunai pauris (9–12) and
+  the Japji opening / Mool Mantar; ear-approval pending.
 - `data/pronunciation-table.example.json` ships empty on purpose:
   the handmade table is Mister Dobby's own work, and no
   pronunciation is invented for him.
